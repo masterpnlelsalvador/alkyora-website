@@ -1,33 +1,33 @@
-import { DifferentiatorSection } from "@/components/sections/DifferentiatorSection";
-import { FAQSection } from "@/components/sections/FAQSection";
-import { FinalCTA } from "@/components/sections/FinalCTA";
-import { FreeMiniReviewPromo } from "@/components/sections/FreeMiniReviewPromo";
-import { FrameworkSection } from "@/components/sections/FrameworkSection";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { LeadMagnetSection } from "@/components/sections/LeadMagnetSection";
-import { ProblemSection } from "@/components/sections/ProblemSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
-import { RiskScannerSection } from "@/components/sections/RiskScannerSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { SolutionSection } from "@/components/sections/SolutionSection";
-import { TrustBar } from "@/components/sections/TrustBar";
+import type { Metadata } from "next";
+import { Book } from "@/components/home/Book";
+import { Builder } from "@/components/home/Builder";
+import { Examples } from "@/components/home/Examples";
+import { Guide } from "@/components/home/Guide";
+import { Hero } from "@/components/home/Hero";
+import { Benefits, LaunchCheck, TwoPieces } from "@/components/home/HowItWorks";
+import { Pricing } from "@/components/home/Pricing";
+import { Questions } from "@/components/home/Questions";
+import { Scenarios } from "@/components/home/Scenarios";
+import { homeSeo } from "@/content/en/home";
+import { createMetadata } from "@/lib/seo";
 
+export const metadata: Metadata = createMetadata(homeSeo);
+
+// Rod's order: hero, problem, mechanism, benefits, proof, who, guide, offer, questions, close.
 export default function HomePage() {
   return (
-    <>
-      <HeroSection />
-      <TrustBar />
-      <ProblemSection />
-      <SolutionSection />
-      <ServicesSection />
-      <DifferentiatorSection />
-      <ProcessSection />
-      <FreeMiniReviewPromo />
-      <FrameworkSection />
-      <RiskScannerSection />
-      <LeadMagnetSection />
-      <FAQSection />
-      <FinalCTA />
-    </>
+    <div className="home">
+      <Hero />
+      <Scenarios />
+      <TwoPieces />
+      <LaunchCheck />
+      <Benefits />
+      <Examples />
+      <Builder />
+      <Guide />
+      <Pricing />
+      <Questions />
+      <Book />
+    </div>
   );
 }

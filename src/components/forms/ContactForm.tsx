@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent, Ref } from "react";
 import { Honeypot, postForm, PrivacyNote, useFillTimer } from "@/components/forms/form-guards";
 import { contactLimits, deliveryErrorMessage } from "@/lib/form-fields";
+import { prefillEvent, type Prefill } from "@/lib/prefill";
 
-const projectTypes = ["AI website", "Landing page or funnel", "n8n automation", "Make/Zapier automation", "AI agent", "Internal workflow", "Not sure yet"];
-const helpOptions = ["System review", "SmartWeb build", "Automation guardrails", "Launch readiness", "Data flow review", "Not sure yet"];
-const timelines = ["This week", "This month", "Next 60 days", "Planning ahead"];
-const budgets = ["Not sure yet", "Under $1,500", "$1,500 - $5,000", "$5,000 - $10,000", "$10,000+"];
+// Same offer as es.alkyora.com. The home page guide and scenarios pick one of these.
+const needOptions = ["Not sure yet", "Alkyora SmartWeb", "Alkyora Automations", "Complete system", "Monitoring"];
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
@@ -16,6 +15,22 @@ export function ContactForm() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [message, setMessage] = useState("");
   const getElapsedMs = useFillTimer();
+  const needRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  // The home page can open this form with the visitor's choice already written.
+  useEffect(() => {
+    function handlePrefill(event: Event) {
+      const { need, message } = (event as CustomEvent<Prefill>).detail;
+      if (need && needRef.current && needOptions.includes(need)) needRef.current.value = need;
+      if (messageRef.current) messageRef.current.value = message.slice(0, contactLimits.message);
+      nameRef.current?.focus({ preventScroll: true });
+    }
+
+    window.addEventListener(prefillEvent, handlePrefill);
+    return () => window.removeEventListener(prefillEvent, handlePrefill);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,31 +53,30 @@ export function ContactForm() {
   }
 
   return (
-    <form className="glass-border rounded-lg p-6" aria-label="Request review form" method="post" onSubmit={handleSubmit}>
+    <form id="book-form" className="glass-border scroll-mt-20 rounded-lg p-5 sm:p-6" aria-label="Free diagnosis form" method="post" onSubmit={handleSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Name" name="name" autoComplete="name" />
+        <FormField label="Name" name="name" autoComplete="name" inputRef={nameRef} />
         <FormField label="Email" name="email" type="email" autoComplete="email" />
-        <FormField label="Company or project name" name="company" autoComplete="organization" required={false} />
-        <SelectField label="What are you building?" name="projectType" options={projectTypes} />
-        <SelectField label="What do you need help with?" name="help" options={helpOptions} />
-        <SelectField label="Timeline" name="timeline" options={timelines} />
-        <SelectField label="Budget range, optional" name="budget" options={budgets} required={false} />
+        <FormField label="Business name or website (optional)" name="company" autoComplete="organization" required={false} />
+        <SelectField label="What do you need?" name="help" options={needOptions} selectRef={needRef} />
       </div>
       <label className="mt-4 block">
-        <span className="text-sm font-medium text-slate-200">Message</span>
+        <span className="text-sm font-medium text-slate-200">What&apos;s happening right now?</span>
         <textarea
+          ref={messageRef}
           required
           name="message"
-          rows={5}
+          maxLength={contactLimits.message}
+          rows={4}
           className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent"
         />
       </label>
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-cyan-50 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-cyan-50 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        {status === "submitting" ? "Sending request..." : "Request Review"}
+        {status === "submitting" ? "Sending..." : "Book my free diagnosis"}
       </button>
       <Honeypot />
       <PrivacyNote />
@@ -86,17 +100,20 @@ function FormField({
   type = "text",
   autoComplete,
   required = true,
+  inputRef,
 }: {
   label: string;
   name: keyof typeof contactLimits;
   type?: string;
   autoComplete?: string;
   required?: boolean;
+  inputRef?: Ref<HTMLInputElement>;
 }) {
   return (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="text-sm font-medium text-slate-200">{label}</span>
       <input
+        ref={inputRef}
         required={required}
         name={name}
         type={type}
@@ -108,11 +125,23 @@ function FormField({
   );
 }
 
-function SelectField({ label, name, options, required = true }: { label: string; name: string; options: string[]; required?: boolean }) {
+function SelectField({
+  label,
+  name,
+  options,
+  required = true,
+  selectRef,
+}: {
+  label: string;
+  name: string;
+  options: string[];
+  required?: boolean;
+  selectRef?: Ref<HTMLSelectElement>;
+}) {
   return (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="text-sm font-medium text-slate-200">{label}</span>
-      <select required={required} name={name} className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent">
+      <select ref={selectRef} required={required} name={name} className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent">
         {options.map((option) => (
           <option key={option}>{option}</option>
         ))}

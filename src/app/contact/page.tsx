@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { contactDisclaimer, contactEmail, replyTime } from "@/lib/constants";
+import { contactDisclaimer, contactEmail } from "@/lib/constants";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
@@ -26,7 +26,7 @@ export default function ContactPage() {
               <a href={`mailto:${contactEmail}`} className="text-base font-medium text-white underline underline-offset-4 hover:text-cyan-100">
                 {contactEmail}
               </a>
-              <p className="mt-2 text-sm leading-6 text-muted">I usually reply within {replyTime}.</p>
+              <p className="mt-2 text-sm leading-6 text-muted">I reply by email with the next steps.</p>
             </div>
             <p className="mt-8 rounded-lg border border-white/10 bg-white/[0.035] p-5 text-sm leading-7 text-muted">{contactDisclaimer}</p>
           </div>

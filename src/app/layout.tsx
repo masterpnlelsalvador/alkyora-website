@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Akshar, Geist, Geist_Mono, Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { organizationSchema } from "@/lib/schema";
@@ -16,10 +16,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Same type as es.alkyora.com: Akshar for headings, Inter for text.
+const akshar = Akshar({
+  variable: "--font-akshar",
+  subsets: ["latin"],
+  weight: ["500", "600"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = createMetadata({
-  title: "Alkyora - AI Systems Studio with Security Built In",
+  title: "Alkyora | Websites and n8n automations for small businesses",
   description:
-    "Alkyora helps businesses build, audit, and harden AI-powered websites, automations, and workflows with security built into the foundation.",
+    "Websites and n8n automations for small businesses, checked on 8 points before launch. Built by Diego Rivas.",
 });
 
 export default function RootLayout({
@@ -30,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${akshar.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
         <script

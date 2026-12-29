@@ -43,5 +43,5 @@ export async function POST(request: Request) {
     return rejectRequest(deliveryErrorMessage, 502);
   }
 
-  return NextResponse.json({ message: "Thank you. Your request was sent successfully." });
+  return NextResponse.json({ message: "Thanks! I got your request. I'll reply by email with the next steps." });
 }
