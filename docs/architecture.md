@@ -114,6 +114,7 @@ Important notes:
 
 - The checklist webhook is best-effort. The PDF URL is returned right away. If the notification then fails, the API logs it with the tag `[lead-not-delivered]` and sends an alert through the contact webhook.
 - The contact and free mini review webhooks are strict. If the variable is missing or n8n fails, the visitor sees an error with the contact email. Success is never reported unless n8n accepted the data.
+- In each n8n Webhook node, set Respond to "When Last Node Finishes", and keep the workflow under 10 seconds. With "Immediately", the site reports success before the notification is sent.
 - The n8n webhook URL must stay server-side. Do not prefix it with `NEXT_PUBLIC_`.
 - SEO metadata, canonical URLs, Open Graph URLs, and JSON-LD use `NEXT_PUBLIC_SITE_URL`, defaulting to `https://alkyora.com`.
 

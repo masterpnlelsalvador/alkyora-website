@@ -89,7 +89,9 @@ export async function readSubmission<Field extends string>(
     const value = raw.replace(/\r\n/g, "\n").trim();
 
     if (value.length > limits[field]) {
-      return { rejection: rejectRequest("One of the fields is too long. Please shorten it and try again.") };
+      return {
+        rejection: rejectRequest(`One of the fields is too long (maximum ${limits[field]} characters). Please shorten it and try again.`),
+      };
     }
 
     values[field] = value;
@@ -110,6 +112,8 @@ export async function deliverToWebhook(url: string | undefined, payload: object)
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
+      // A redirect (moved address, login screen) would look like success without delivering anything.
+      redirect: "error",
       signal: AbortSignal.timeout(webhookTimeoutMs),
     });
 

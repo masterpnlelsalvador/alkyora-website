@@ -45,7 +45,7 @@ export function FreeMiniReviewForm() {
   }
 
   return (
-    <form className="glass-border rounded-lg p-6" aria-label="Free Mini AI System Review form" onSubmit={handleSubmit}>
+    <form className="glass-border rounded-lg p-6" aria-label="Free Mini AI System Review form" method="post" onSubmit={handleSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Name" name="name" autoComplete="name" />
         <FormField label="Email" name="email" type="email" autoComplete="email" />
@@ -81,7 +81,6 @@ export function FreeMiniReviewForm() {
           required
           name="whatDoYouWantReviewed"
           rows={4}
-          maxLength={freeReviewLimits.whatDoYouWantReviewed}
           className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-accent"
           placeholder="Share the main flow, risk, or launch question you want a second look on."
         />
@@ -95,7 +94,6 @@ export function FreeMiniReviewForm() {
         <textarea
           name="message"
           rows={4}
-          maxLength={freeReviewLimits.message}
           className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-accent"
           placeholder="Optional context, tools used, or anything we should know before reviewing."
         />
@@ -149,7 +147,8 @@ function FormField({
         required={required}
         name={name}
         type={type}
-        maxLength={freeReviewLimits[name]}
+        // No maxLength on the link: a cut link would be sent without the visitor noticing.
+        maxLength={type === "url" ? undefined : freeReviewLimits[name]}
         autoComplete={autoComplete}
         placeholder={placeholder}
         className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-accent"

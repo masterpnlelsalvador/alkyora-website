@@ -38,7 +38,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="glass-border rounded-lg p-6" aria-label="Request review form" onSubmit={handleSubmit}>
+    <form className="glass-border rounded-lg p-6" aria-label="Request review form" method="post" onSubmit={handleSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Name" name="name" autoComplete="name" />
         <FormField label="Email" name="email" type="email" autoComplete="email" />
@@ -54,7 +54,6 @@ export function ContactForm() {
           required
           name="message"
           rows={5}
-          maxLength={contactLimits.message}
           className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent"
         />
       </label>

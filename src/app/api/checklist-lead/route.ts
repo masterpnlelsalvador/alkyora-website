@@ -5,6 +5,9 @@ import { deliverToWebhook, isValidEmail, readSubmission, rejectRequest } from "@
 const downloadUrl = "/downloads/ai-automation-security-checklist.pdf";
 const checklistSource = "Alkyora Checklist";
 
+// Room for both webhook attempts (10 seconds each) after the response is sent.
+export const maxDuration = 30;
+
 export async function POST(request: Request) {
   const { values, rejection } = await readSubmission(request, "checklist", checklistLimits);
 
@@ -46,7 +49,8 @@ export async function POST(request: Request) {
       whatDoYouNeedHelpWith: "Not provided",
       timeline: "Not provided",
       budgetRange: "Not provided",
-      message: `ALERT: this person downloaded the checklist, but the checklist notification failed (${failure}).`,
+      // Neutral wording: the contact workflow might send this text back to the visitor.
+      message: "Checklist download. The checklist notification did not go through, so it was sent through the contact form.",
       source: `${checklistSource} (notification failed)`,
       submittedAt,
     });

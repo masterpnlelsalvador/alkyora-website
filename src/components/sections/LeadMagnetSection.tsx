@@ -45,7 +45,7 @@ export function LeadMagnetSection({ compact = false }: { compact?: boolean }) {
             title="Download the AI Automation Security Checklist"
             copy="A practical checklist to help founders, agencies, and small teams review AI-powered workflows before they go live."
           />
-          <form className="space-y-4" aria-label="AI Automation Security Checklist form" onSubmit={handleSubmit}>
+          <form className="space-y-4" aria-label="AI Automation Security Checklist form" method="post" onSubmit={handleSubmit}>
             <FormField label="Name" name="name" />
             <FormField label="Email" name="email" type="email" />
             <label className="block">
