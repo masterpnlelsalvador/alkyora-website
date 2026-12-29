@@ -15,6 +15,12 @@ export const hero = {
   facts: ["Prices from $650", "No monthly fee required", "Built by Diego Rivas, El Salvador"],
 };
 
+// Only tools named in the FAQ or used in the example sites.
+export const tools = {
+  label: "Works with the tools you already use",
+  items: ["n8n", "WhatsApp", "Google Sheets", "Email", "Web forms", "Make", "Zapier", "CRMs", "AI agents", "Webhooks"],
+};
+
 export const scenarios = {
   eyebrow: "Sound familiar?",
   title: "Three places small businesses lose money",

@@ -109,18 +109,203 @@ html {
   }
 }
 
-/* Hero: the steps of a new lead appear one after another, from below (never from the side). */
-.lead-step {
-  animation: lead-step-in 0.6s ease-out both;
+/* ---------- Home page motion. Everything here stops with "reduce motion" (see the end). ---------- */
+
+/* Reveal on scroll: only once MotionRoot has run, so without JavaScript everything is visible. */
+.home.motion-ready [data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
 }
 
-@keyframes lead-step-in {
+.home.motion-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Phones arrive tilted back in 3D and straighten up. */
+.home.motion-ready [data-reveal="tilt"]:not(.is-visible) {
+  transform: perspective(900px) rotateX(24deg) translateY(48px) scale(0.96);
+}
+
+.home.motion-ready [data-reveal="pop"]:not(.is-visible) {
+  transform: scale(0.4);
+}
+
+/* Hero headline, word by word. */
+.hero-word {
+  display: inline-block;
+  animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 55ms + 80ms);
+}
+
+@keyframes word-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(0.45em);
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero: a new lead arrives, gets answered and saved, again and again (pausable). */
+.lead-step {
+  animation: lead-cycle 12s cubic-bezier(0.2, 0.7, 0.2, 1) infinite both;
+}
+
+@keyframes lead-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  6%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* The phone floats slowly (computers only: on a phone it is a flat panel). */
+@media (min-width: 1024px) {
+  .phone-float {
+    animation: phone-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+/* "now" badge. */
+.live-dot {
+  animation: live-dot 1.6s ease-out infinite;
+}
+
+@keyframes live-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgba(109, 40, 217, 0);
+  }
+}
+
+/* Tools strip. */
+.tools-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.tools-track {
+  animation: tools-scroll 38s linear infinite;
+}
+
+@keyframes tools-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Two pieces: the arrow keeps pointing the way the lead travels. */
+.flow-arrow {
+  animation: flow-down 1.8s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .flow-arrow {
+    animation-name: flow-right;
+  }
+}
+
+@keyframes flow-down {
+  0%,
+  100% {
+    transform: rotate(90deg) translateX(-3px);
+  }
+  50% {
+    transform: rotate(90deg) translateX(4px);
+  }
+}
+
+@keyframes flow-right {
+  0%,
+  100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+/* 8-Point Launch Check: the bar fills as you scroll through the list. */
+.check-bar {
+  transform-origin: left;
+  transform: scaleX(var(--progress, 1));
+}
+
+.home.motion-ready .check-item .check-number {
+  transition: color 0.5s ease;
+}
+
+.home.motion-ready .check-item:not(.is-visible) .check-number {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* Small entrances for content that appears after a tap. */
+.rise-in {
+  animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.home details[open] > :not(summary) {
+  animation: word-in 0.35s ease-out both;
+}
+
+/* One button pauses every loop on the page. */
+.home[data-motion="paused"] .ambient,
+.home[data-motion="paused"] .ambient * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-step,
+  .hero-word,
+  .phone-float,
+  .tools-track,
+  .flow-arrow,
+  .live-dot {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .tools-track,
+  .phone-float {
+    transform: none !important;
+  }
+
+  .flow-arrow {
+    transform: rotate(90deg);
+  }
+
+  .check-bar {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
+  .flow-arrow {
     transform: none;
   }
 }

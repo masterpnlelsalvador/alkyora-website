@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { Container } from "@/components/ui/Container";
 import { ArrowIcon } from "@/components/home/icons";
 import { action, guide } from "@/content/en/home";
@@ -64,12 +65,12 @@ export function Guide() {
   return (
     <section id="which-one" className="bg-pearl py-12 sm:py-24">
       <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
+        <div data-reveal>
           <p className="text-sm font-semibold text-violet">{guide.eyebrow}</p>
           <h2 className="mt-3 text-[2rem] leading-[1.05] font-semibold uppercase sm:text-5xl">{guide.title}</h2>
         </div>
 
-        <div className="min-w-0 rounded-xl border border-line bg-white p-5 sm:p-7">
+        <div data-reveal className="min-w-0 rounded-xl border border-line bg-white p-5 sm:p-7" style={{ "--d": "120ms" } as CSSProperties}>
           <div className="space-y-7">
             {guide.questions.map((question, index) => (
               <fieldset key={question.id}>
@@ -87,7 +88,7 @@ export function Guide() {
                         onClick={() => setAnswers((current) => ({ ...current, [question.id]: option }))}
                         className={`min-h-11 rounded-md border px-3.5 py-2 text-left text-sm transition ${
                           active
-                            ? "border-violet bg-violet text-white"
+                            ? "scale-[1.03] border-violet bg-violet text-white"
                             : "border-line bg-white text-ink hover:border-violet"
                         }`}
                       >
@@ -102,7 +103,7 @@ export function Guide() {
 
           <div aria-live="polite">
             {result ? (
-              <div className="mt-8 rounded-lg bg-ink p-5 text-slate-200 sm:p-6">
+              <div key={result.need} className="rise-in mt-8 rounded-lg bg-ink p-5 text-slate-200 sm:p-6">
                 <p className="text-sm font-semibold text-violet-300">Start with</p>
                 <p className="font-display mt-1 text-3xl font-semibold text-white uppercase">{result.need}</p>
                 <p className="text-sm font-semibold text-white">{result.price}</p>

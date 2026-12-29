@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { delay } from "@/components/home/motion";
 import { ActionLink } from "@/components/home/ActionLink";
 import { CheckIcon } from "@/components/home/icons";
 import { plans } from "@/content/en/home";
@@ -7,15 +8,15 @@ export function Pricing() {
   return (
     <section id="prices" className="bg-white py-12 sm:py-24">
       <Container>
-        <div className="max-w-2xl">
+        <div className="max-w-2xl" data-reveal>
           <p className="text-sm font-semibold text-violet">{plans.eyebrow}</p>
           <h2 className="mt-3 text-[2rem] leading-[1.05] font-semibold uppercase sm:text-5xl">{plans.title}</h2>
           <p className="mt-4 text-base leading-7 sm:text-lg sm:leading-8">{plans.intro}</p>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          {plans.builds.map((plan) => (
-            <article key={plan.name} className="flex min-w-0 flex-col rounded-xl border border-line p-5 sm:p-8">
+          {plans.builds.map((plan, index) => (
+            <article key={plan.name} data-reveal style={delay(index * 150)} className="flex min-w-0 flex-col rounded-xl border border-line p-5 sm:p-8">
               <p className="text-sm font-semibold text-ink-muted">{plan.kind}</p>
               <h3 className="mt-1 text-3xl font-semibold">{plan.name}</h3>
               <p className="font-display mt-3 text-4xl font-semibold text-violet">{plan.price}</p>
@@ -43,7 +44,7 @@ export function Pricing() {
           ))}
         </div>
 
-        <div className="mt-5 grid gap-5 rounded-xl bg-ink p-6 text-slate-200 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+        <div data-reveal className="mt-5 grid gap-5 rounded-xl bg-ink p-6 text-slate-200 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <h3 className="text-3xl font-semibold text-white">{plans.complete.name}</h3>
             <p className="mt-2 max-w-2xl leading-7">{plans.complete.pitch}</p>
@@ -51,13 +52,15 @@ export function Pricing() {
           <p className="font-display text-4xl font-semibold whitespace-nowrap text-white">{plans.complete.price}</p>
         </div>
 
-        <div className="mt-14">
+        <div className="mt-14" data-reveal>
           <h3 className="text-2xl font-semibold sm:text-3xl">{plans.monitoring.title}</h3>
           <p className="mt-2 max-w-2xl leading-7">{plans.monitoring.intro}</p>
           <ul className="mt-6 border-t border-line">
-            {plans.monitoring.tiers.map((tier) => (
+            {plans.monitoring.tiers.map((tier, index) => (
               <li
                 key={tier.name}
+                data-reveal
+                style={delay(index * 100)}
                 className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-b border-line py-4 sm:grid-cols-[9rem_7rem_1fr] sm:items-baseline sm:gap-x-6 lg:grid-cols-[9rem_7rem_12rem_14rem_1fr]"
               >
                 <span className="font-display text-xl font-semibold text-ink">{tier.name}</span>

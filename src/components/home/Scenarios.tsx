@@ -1,6 +1,7 @@
 "use client";
 
 import { Container } from "@/components/ui/Container";
+import { delay } from "@/components/home/motion";
 import { ArrowIcon } from "@/components/home/icons";
 import { scenarios } from "@/content/en/home";
 import { openBooking } from "@/lib/prefill";
@@ -9,7 +10,7 @@ export function Scenarios() {
   return (
     <section id="sound-familiar" className="bg-pearl py-12 sm:py-24">
       <Container>
-        <div className="max-w-2xl">
+        <div className="max-w-2xl" data-reveal>
           <p className="text-sm font-semibold text-violet">{scenarios.eyebrow}</p>
           <h2 className="mt-3 text-[2rem] leading-[1.05] font-semibold uppercase sm:text-5xl">{scenarios.title}</h2>
           <p className="mt-4 text-base leading-7 sm:text-lg sm:leading-8">{scenarios.intro}</p>
@@ -17,7 +18,7 @@ export function Scenarios() {
 
         <ol className="mt-8 border-t border-line sm:mt-10">
           {scenarios.items.map((item, index) => (
-            <li key={item.title} className="grid gap-3 border-b border-line py-5 sm:py-7 md:grid-cols-[0.9fr_1.3fr_auto] md:items-start md:gap-10">
+            <li key={item.title} data-reveal style={delay(index * 120)} className="grid gap-3 border-b border-line py-5 sm:py-7 md:grid-cols-[0.9fr_1.3fr_auto] md:items-start md:gap-10">
               <div>
                 <span className="font-display text-sm font-semibold text-violet">0{index + 1}</span>
                 <h3 className="mt-1 text-2xl leading-tight font-semibold">{item.title}</h3>
