@@ -16,5 +16,5 @@ export const about = {
     { label: "Tested with you:", text: "we run it together before the final payment." },
   ],
   disclaimer:
-    "Alkyora provides practical system reviews and implementation. This does not replace formal legal, compliance or enterprise penetration testing services.",
+    "Alkyora builds websites and automations and checks them before launch. This does not replace formal legal, compliance or enterprise penetration testing services.",
 };

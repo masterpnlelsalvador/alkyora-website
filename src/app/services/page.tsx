@@ -18,8 +18,8 @@ export default function ServicesPage() {
   return (
     <div className="home">
       <MotionRoot />
-      <PageIntro eyebrow={servicesPage.eyebrow} title={servicesPage.title} intro={servicesPage.intro} />
-      <Pricing showHeading={false} />
+      <PageIntro eyebrow={servicesPage.eyebrow} title={servicesPage.title} intro={servicesPage.intro} actionHref="#book" />
+      <Pricing showHeading={false} actionHref="#book" />
       <TwoPieces />
       <LaunchCheck />
       <Book />

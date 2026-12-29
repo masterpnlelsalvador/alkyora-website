@@ -41,7 +41,7 @@ export function createMetadata({ title, description, path = "" }: SeoInput): Met
       type: "website",
       images: [
         {
-          url: `${SITE_URL}/og/alkyora-og.svg`,
+          url: `${SITE_URL}/og/alkyora-og.png`,
           width: 1200,
           height: 630,
           alt: "Alkyora: websites and n8n automations for small businesses",
@@ -52,7 +52,7 @@ export function createMetadata({ title, description, path = "" }: SeoInput): Met
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/og/alkyora-og.svg`],
+      images: [`${SITE_URL}/og/alkyora-og.png`],
     },
   };
 }

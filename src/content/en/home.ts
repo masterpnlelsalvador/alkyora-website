@@ -263,7 +263,7 @@ export const questions = {
     {
       question: "How does the free diagnosis work?",
       answer:
-        "You send the form below. I reply by email with instructions for your type of review. It's free, and there's no commitment.",
+        "You send the form below. I reply by email with instructions for your case. It's free, and there's no commitment.",
     },
     {
       question: "I'm not technical. Is this for me?",
@@ -292,11 +292,11 @@ export const book = {
   title: "Tell me what's happening. I'll tell you where to start.",
   steps: [
     { title: "Send your details", copy: "It takes about two minutes." },
-    { title: "I reply by email", copy: "With instructions for your type of review." },
+    { title: "I reply by email", copy: "With instructions for your case." },
     { title: "You get a clear first step", copy: "Free and no commitment." },
   ],
   disclaimer:
-    "Alkyora offers practical system reviews and implementation. This does not replace formal legal, compliance or enterprise penetration testing services when those are required.",
+    "Alkyora builds websites and automations and checks them before launch. This does not replace formal legal, compliance or enterprise penetration testing services.",
 };
 
 export const homeSeo = {

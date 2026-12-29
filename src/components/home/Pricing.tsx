@@ -4,7 +4,7 @@ import { ActionLink } from "@/components/home/ActionLink";
 import { CheckIcon } from "@/components/home/icons";
 import { plans } from "@/content/en/home";
 
-export function Pricing({ showHeading = true }: { showHeading?: boolean }) {
+export function Pricing({ showHeading = true, actionHref }: { showHeading?: boolean; actionHref?: string }) {
   return (
     <section id="prices" className="bg-white py-12 sm:py-24">
       <Container>
@@ -87,7 +87,7 @@ export function Pricing({ showHeading = true }: { showHeading?: boolean }) {
         </div>
 
         <div className="mt-10">
-          <ActionLink className="w-full sm:w-auto" />
+          <ActionLink href={actionHref} className="w-full sm:w-auto" />
         </div>
       </Container>
     </section>

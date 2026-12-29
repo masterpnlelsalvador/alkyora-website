@@ -33,7 +33,7 @@ export function Footer() {
           </div>
         </div>
         <p className="mt-10 border-t border-white/10 pt-6 text-xs leading-5 text-slate-400">
-          &copy; {new Date().getFullYear()} Alkyora. Practical system reviews and implementation. Not a replacement for formal compliance work or penetration testing.
+          &copy; {new Date().getFullYear()} Alkyora. Websites and automations, checked before launch. Not a replacement for formal compliance work or penetration testing.
         </p>
       </Container>
     </footer>

@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Terms of Use | Alkyora",
-  description: "Alkyora builds websites and automations and reviews AI-powered systems.",
+  description: "Alkyora builds websites and automations for small businesses.",
   path: "/terms",
 });
 

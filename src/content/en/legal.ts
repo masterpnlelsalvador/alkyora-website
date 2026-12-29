@@ -83,7 +83,7 @@ export const termsOfUse: LegalDocument = {
     {
       title: "What Alkyora offers",
       paragraphs: [
-        "Alkyora builds websites and automations and reviews AI-powered systems. The free diagnosis is a short, informational look at your website or workflow, sent by email. It has no cost and does not oblige you to hire us.",
+        "Alkyora builds websites and automations for small businesses. The free diagnosis is a short, informational look at your website or workflow, sent by email. It has no cost and does not oblige you to hire us.",
       ],
     },
     {

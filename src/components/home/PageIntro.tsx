@@ -7,11 +7,13 @@ export function PageIntro({
   title,
   intro,
   showAction = true,
+  actionHref,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
   showAction?: boolean;
+  actionHref?: string;
 }) {
   return (
     <section className="border-b border-line bg-white">
@@ -27,7 +29,7 @@ export function PageIntro({
         ) : null}
         {showAction ? (
           <div className="rise-in mt-7" style={{ animationDelay: "0.3s" }}>
-            <ActionLink className="w-full sm:w-auto" />
+            <ActionLink href={actionHref} className="w-full sm:w-auto" />
           </div>
         ) : null}
       </Container>
