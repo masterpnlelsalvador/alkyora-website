@@ -108,7 +108,7 @@ Pre-deployment checklist:
 8. Submit the checklist form once in production and confirm the lead arrives in n8n.
 9. Submit the contact form once in production and confirm the lead arrives in n8n.
 10. Submit the free mini review form once in production and confirm the lead arrives in n8n.
-11. Replace placeholder privacy and terms pages before collecting real leads at scale.
+11. Have a lawyer review `src/content/en/legal.ts`, and make sure no text in square brackets is left in `src/`.
 
 Important notes:
 
