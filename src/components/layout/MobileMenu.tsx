@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { action } from "@/content/en/home";
 import { navigation } from "@/content/en/navigation";
 
@@ -10,6 +10,17 @@ import { navigation } from "@/content/en/navigation";
 export function MobileMenu() {
   const menuRef = useRef<HTMLDetailsElement>(null);
   const close = () => menuRef.current?.removeAttribute("open");
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape" && menuRef.current?.open) {
+        menuRef.current.removeAttribute("open");
+        menuRef.current.querySelector("summary")?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
     <details ref={menuRef} className="group md:hidden">

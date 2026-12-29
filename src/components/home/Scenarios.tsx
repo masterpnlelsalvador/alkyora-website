@@ -34,7 +34,7 @@ export function Scenarios() {
                 onClick={() => openBooking({ need: item.need, message: item.prefill })}
                 className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-md border border-ink/15 bg-white px-4 text-sm font-semibold text-ink transition hover:border-violet hover:text-violet"
               >
-                This is me
+                This is me<span className="sr-only">: {item.title}</span>
                 <ArrowIcon className="h-4 w-4" />
               </button>
             </li>

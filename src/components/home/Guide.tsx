@@ -25,7 +25,8 @@ function recommend(answers: Answers): Recommendation {
       why: "Rebuild the flow with checks and alerts, so it stops failing quietly. Monitoring can keep it that way, from $90/mo.",
     };
   }
-  if (goal === "Both" || (messages === "Some get lost" && website !== "Yes, and it works")) {
+  const noWorkingSite = website !== "Yes, and it works";
+  if (goal === "Both" || (noWorkingSite && (messages === "Some get lost" || goal === "Answer fast without doing it myself"))) {
     return {
       need: "Complete system",
       price: "From $2,200",

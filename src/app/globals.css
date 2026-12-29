@@ -100,6 +100,10 @@ html {
     outline-offset: 3px;
   }
 
+  .home .bg-ink :focus-visible {
+    outline-color: #ffffff;
+  }
+
   .home section[id] {
     scroll-margin-top: 4.5rem;
   }

@@ -62,7 +62,7 @@ export const twoPieces = {
 export const launchCheck = {
   eyebrow: "The 8-Point Launch Check",
   title: "Eight checks before anything goes live",
-  intro: "Every website and automation I build goes through the same check. It's why it still works in month six.",
+  intro: "Every website and automation I build goes through the same check. It's built to keep working in month six, not just on launch day.",
   points: [
     { name: "Exposure", question: "What can strangers on the internet see or reach?" },
     { name: "Access", question: "Who can run it, change it or see the data?" },
@@ -242,7 +242,7 @@ export const questions = {
     {
       question: "Do you work with clients outside El Salvador?",
       answer:
-        "Yes. I work in English, Spanish and Italian, and I spent years working with clients in the US and Canada.",
+        "Yes. I work in English, Spanish and Italian. Before Alkyora, I spent years as a virtual assistant for clients in the US and Canada.",
     },
     {
       question: "Do you work with n8n, Make, Zapier or AI agents?",

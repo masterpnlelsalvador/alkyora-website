@@ -18,13 +18,24 @@ export function ContactForm() {
   const needRef = useRef<HTMLSelectElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  const lastPrefill = useRef("");
 
   // The home page can open this form with the visitor's choice already written.
   useEffect(() => {
     function handlePrefill(event: Event) {
       const { need, message } = (event as CustomEvent<Prefill>).detail;
       if (need && needRef.current && needOptions.includes(need)) needRef.current.value = need;
-      if (messageRef.current) messageRef.current.value = message.slice(0, contactLimits.message);
+      const field = messageRef.current;
+      if (field) {
+        // Swap only our own earlier text. Whatever the visitor typed stays, above ours.
+        let typed = field.value;
+        if (lastPrefill.current && typed.endsWith(lastPrefill.current)) {
+          typed = typed.slice(0, -lastPrefill.current.length);
+        }
+        typed = typed.trimEnd();
+        field.value = (typed ? `${typed}\n\n${message}` : message).slice(0, contactLimits.message);
+        lastPrefill.current = message;
+      }
       nameRef.current?.focus({ preventScroll: true });
     }
 
