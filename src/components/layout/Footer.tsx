@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { footerNavigation } from "@/content/en/navigation";
+import { contactEmail, replyTime } from "@/lib/constants";
 
 export function Footer() {
   return (
@@ -17,6 +18,10 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
               AI Systems Studio with Security Built In. Build, audit, and harden AI-powered websites, automations, and workflows.
             </p>
+            <a href={`mailto:${contactEmail}`} className="mt-5 block text-sm text-slate-300 underline underline-offset-4 transition hover:text-white">
+              {contactEmail}
+            </a>
+            <p className="mt-2 text-sm leading-6 text-muted">I usually reply within {replyTime}.</p>
           </div>
           <div className="grid gap-8 sm:grid-cols-4">
             {Object.entries(footerNavigation).map(([group, links]) => (

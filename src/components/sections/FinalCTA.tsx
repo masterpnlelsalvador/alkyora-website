@@ -14,7 +14,7 @@ export function FinalCTA() {
               Whether you are launching a website, connecting automations, or experimenting with AI agents, Alkyora helps you build with speed, structure, and security from day one.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact">Book a System Review</Button>
+              <Button href="/contact">Request a System Review</Button>
               <Button href="/services" variant="secondary">
                 Explore Services
               </Button>

@@ -9,7 +9,7 @@ export const site = {
     headline: "AI Systems Built Fast. Secured from Day One.",
     subheadline:
       "Alkyora helps businesses design, launch, audit, and harden AI-powered websites, automations, and workflows with security built into the foundation.",
-    primaryCta: "Book a System Review",
+    primaryCta: "Request a System Review",
     secondaryCta: "Explore Services",
     badges: ["AI Websites", "Secure Automations", "Workflow Guardrails", "System Reviews", "SmartWeb Builds"],
   },

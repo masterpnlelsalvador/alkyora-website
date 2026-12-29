@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { Honeypot, postForm, PrivacyNote, useFillTimer } from "@/components/forms/form-guards";
+import { deliveryErrorMessage, freeReviewLimits } from "@/lib/form-fields";
 
 const buildOptions = [
   "AI website",
@@ -20,6 +22,7 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 export function FreeMiniReviewForm() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [message, setMessage] = useState("");
+  const getElapsedMs = useFillTimer();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,27 +30,18 @@ export function FreeMiniReviewForm() {
     setMessage("");
 
     const form = event.currentTarget;
-    const formData = new FormData(form);
+    const { ok, result } = await postForm("/api/free-mini-review", form, getElapsedMs());
 
-    try {
-      const response = await fetch("/api/free-mini-review", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(formData)),
-      });
-      const result = (await response.json()) as { message?: string; error?: string };
-
-      if (!response.ok) {
-        throw new Error(result.error ?? "The free mini review request could not be sent.");
-      }
-
-      form.reset();
-      setStatus("success");
-      setMessage(result.message ?? "Thank you. Your free mini review request was sent successfully.");
-    } catch (error) {
+    // Only report success when the server confirms it.
+    if (!ok || !result.message) {
       setStatus("error");
-      setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setMessage(result.error ?? deliveryErrorMessage);
+      return;
     }
+
+    form.reset();
+    setStatus("success");
+    setMessage(result.message);
   }
 
   return (
@@ -87,6 +81,7 @@ export function FreeMiniReviewForm() {
           required
           name="whatDoYouWantReviewed"
           rows={4}
+          maxLength={freeReviewLimits.whatDoYouWantReviewed}
           className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-accent"
           placeholder="Share the main flow, risk, or launch question you want a second look on."
         />
@@ -100,6 +95,7 @@ export function FreeMiniReviewForm() {
         <textarea
           name="message"
           rows={4}
+          maxLength={freeReviewLimits.message}
           className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-accent"
           placeholder="Optional context, tools used, or anything we should know before reviewing."
         />
@@ -112,6 +108,8 @@ export function FreeMiniReviewForm() {
       >
         {status === "submitting" ? "Requesting review..." : "Request Free Mini Review"}
       </button>
+      <Honeypot />
+      <PrivacyNote />
 
       {status === "success" ? (
         <p role="status" className="mt-4 rounded-lg border border-emerald-300/25 bg-emerald-300/10 p-4 text-sm leading-6 text-emerald-200">
@@ -137,7 +135,7 @@ function FormField({
   required = true,
 }: {
   label: string;
-  name: string;
+  name: keyof typeof freeReviewLimits;
   type?: string;
   autoComplete?: string;
   placeholder?: string;
@@ -151,6 +149,7 @@ function FormField({
         required={required}
         name={name}
         type={type}
+        maxLength={freeReviewLimits[name]}
         autoComplete={autoComplete}
         placeholder={placeholder}
         className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-accent"

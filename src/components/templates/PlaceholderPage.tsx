@@ -9,7 +9,7 @@ export function PlaceholderPage({ title, copy }: { title: string; copy: string }
         <h1 className="mt-6 max-w-3xl text-5xl font-semibold tracking-tight text-white">{title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{copy}</p>
         <Button href="/contact" className="mt-8">
-          Book a Review
+          Request a Review
         </Button>
       </Container>
     </section>

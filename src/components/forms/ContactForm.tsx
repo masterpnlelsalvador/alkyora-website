@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { Honeypot, postForm, PrivacyNote, useFillTimer } from "@/components/forms/form-guards";
+import { contactLimits, deliveryErrorMessage } from "@/lib/form-fields";
 
 const projectTypes = ["AI website", "Landing page or funnel", "n8n automation", "Make/Zapier automation", "AI agent", "Internal workflow", "Not sure yet"];
 const helpOptions = ["System review", "SmartWeb build", "Automation guardrails", "Launch readiness", "Data flow review", "Not sure yet"];
@@ -13,6 +15,7 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [message, setMessage] = useState("");
+  const getElapsedMs = useFillTimer();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,27 +23,18 @@ export function ContactForm() {
     setMessage("");
 
     const form = event.currentTarget;
-    const formData = new FormData(form);
+    const { ok, result } = await postForm("/api/contact", form, getElapsedMs());
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(formData)),
-      });
-      const result = (await response.json()) as { message?: string; error?: string };
-
-      if (!response.ok) {
-        throw new Error(result.error ?? "The submission could not be sent.");
-      }
-
-      form.reset();
-      setStatus("success");
-      setMessage(result.message ?? "Thank you. Your request was sent successfully.");
-    } catch (error) {
+    // Only report success when the server confirms it.
+    if (!ok || !result.message) {
       setStatus("error");
-      setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setMessage(result.error ?? deliveryErrorMessage);
+      return;
     }
+
+    form.reset();
+    setStatus("success");
+    setMessage(result.message);
   }
 
   return (
@@ -60,6 +54,7 @@ export function ContactForm() {
           required
           name="message"
           rows={5}
+          maxLength={contactLimits.message}
           className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent"
         />
       </label>
@@ -70,6 +65,8 @@ export function ContactForm() {
       >
         {status === "submitting" ? "Sending request..." : "Request Review"}
       </button>
+      <Honeypot />
+      <PrivacyNote />
       {status === "success" ? (
         <p role="status" className="mt-4 rounded-lg border border-emerald-300/25 bg-emerald-300/10 p-4 text-sm leading-6 text-emerald-200">
           {message}
@@ -92,7 +89,7 @@ function FormField({
   required = true,
 }: {
   label: string;
-  name: string;
+  name: keyof typeof contactLimits;
   type?: string;
   autoComplete?: string;
   required?: boolean;
@@ -104,6 +101,7 @@ function FormField({
         required={required}
         name={name}
         type={type}
+        maxLength={contactLimits[name]}
         autoComplete={autoComplete}
         className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent"
       />

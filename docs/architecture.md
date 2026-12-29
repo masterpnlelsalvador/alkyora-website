@@ -73,9 +73,8 @@ The checklist lead magnet already has a functional first step:
 
 Recommended next steps:
 
-- Validate inputs with a schema library.
 - Extend the n8n workflow to send leads to an email marketing tool, CRM, Google Sheet, or notification channel.
-- Add spam protection and submission logging before production traffic.
+- Add an n8n error workflow: the site only knows that n8n accepted the data, not that the notification reached the owner.
 - Avoid exposing webhook secrets in client-side code.
 
 ## Vercel Deployment
@@ -113,11 +112,19 @@ Pre-deployment checklist:
 
 Important notes:
 
-- The checklist webhook is best-effort. If n8n fails, the API logs the error and still returns the PDF URL so the user experience does not break.
-- The contact webhook is strict. If n8n fails, the API logs the error and returns a friendly failure message so the visitor knows the request did not go through.
-- The free mini review webhook is optional. If it is configured and n8n fails, the API logs the error and returns a friendly failure message. If it is not configured, the request validates and returns success for local setup.
+- The checklist webhook is best-effort. The PDF URL is returned right away. If the notification then fails, the API logs it with the tag `[lead-not-delivered]` and sends an alert through the contact webhook.
+- The contact and free mini review webhooks are strict. If the variable is missing or n8n fails, the visitor sees an error with the contact email. Success is never reported unless n8n accepted the data.
 - The n8n webhook URL must stay server-side. Do not prefix it with `NEXT_PUBLIC_`.
 - SEO metadata, canonical URLs, Open Graph URLs, and JSON-LD use `NEXT_PUBLIC_SITE_URL`, defaulting to `https://alkyora.com`.
+
+## Form Protections
+
+All three routes share `src/lib/form-server.ts`:
+
+- A hidden field that only bots fill in.
+- Submissions sent less than 3 seconds after the form opened are rejected.
+- A maximum length per field, listed in `src/lib/form-fields.ts`.
+- At most 5 requests per minute per visitor and form. This count lives in memory, so each server instance counts on its own. For a hard limit, add a rate limit rule in the Vercel firewall.
 
 ## Free Mini Review Route
 
@@ -130,7 +137,7 @@ Required API fields:
 - `linkToReview`
 - `whatDoYouWantReviewed`
 
-The API validates the email format and sends this server-side payload to n8n when `N8N_FREE_REVIEW_WEBHOOK_URL` is set:
+The API validates the email format and sends this server-side payload to the `N8N_FREE_REVIEW_WEBHOOK_URL` webhook:
 
 - `name`
 - `email`

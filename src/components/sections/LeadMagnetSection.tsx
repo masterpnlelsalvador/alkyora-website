@@ -2,42 +2,38 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { Honeypot, postForm, PrivacyNote, useFillTimer } from "@/components/forms/form-guards";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { checklistLimits, deliveryErrorMessage } from "@/lib/form-fields";
 
 export function LeadMagnetSection({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const [errorMessage, setErrorMessage] = useState("");
+  const getElapsedMs = useFillTimer();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("submitting");
 
     const form = event.currentTarget;
-    const formData = new FormData(form);
+    const { ok, result } = await postForm("/api/checklist-lead", form, getElapsedMs());
 
-    try {
-      const response = await fetch("/api/checklist-lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(formData)),
-      });
-
-      if (!response.ok) {
-        throw new Error("Lead capture failed");
-      }
-
-      const { downloadUrl } = (await response.json()) as { downloadUrl: string };
-      const link = document.createElement("a");
-      link.href = downloadUrl;
-      link.download = "ai-automation-security-checklist.pdf";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      form.reset();
-      setStatus("success");
-    } catch {
+    if (!ok || !result.downloadUrl) {
+      setErrorMessage(result.error ?? deliveryErrorMessage);
       setStatus("error");
+      return;
     }
+
+    const link = document.createElement("a");
+    link.href = result.downloadUrl;
+    link.download = "ai-automation-security-checklist.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    form.reset();
+    setStatus("success");
   }
 
   return (
@@ -71,6 +67,8 @@ export function LeadMagnetSection({ compact = false }: { compact?: boolean }) {
             >
               {status === "submitting" ? "Preparing download..." : "Get the Checklist"}
             </button>
+            <Honeypot />
+            <PrivacyNote />
             {status === "success" ? (
               <p role="status" className="text-sm leading-6 text-emerald-300">
                 Your checklist download has started. Check your downloads folder.
@@ -78,7 +76,7 @@ export function LeadMagnetSection({ compact = false }: { compact?: boolean }) {
             ) : null}
             {status === "error" ? (
               <p role="alert" className="text-sm leading-6 text-red-300">
-                Something went wrong. Please try again or contact Alkyora directly.
+                {errorMessage}
               </p>
             ) : null}
           </form>
@@ -88,7 +86,7 @@ export function LeadMagnetSection({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function FormField({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
+function FormField({ label, name, type = "text" }: { label: string; name: keyof typeof checklistLimits; type?: string }) {
   return (
     <label className="block">
       <span className="text-sm font-medium text-slate-200">{label}</span>
@@ -96,6 +94,7 @@ function FormField({ label, name, type = "text" }: { label: string; name: string
         required
         name={name}
         type={type}
+        maxLength={checklistLimits[name]}
         className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-accent"
       />
     </label>

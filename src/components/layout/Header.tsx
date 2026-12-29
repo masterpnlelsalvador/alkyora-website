@@ -23,7 +23,7 @@ export function Header() {
             ES
           </a>
           <Button href="/contact" className="min-h-10 px-4">
-            Book a Review
+            Request a Review
           </Button>
           <Button href="/free-mini-review" variant="secondary" className="min-h-10 px-4">
             Free Mini Review
@@ -40,7 +40,7 @@ export function Header() {
               </Link>
             ))}
             <Link href="/contact" className="mt-2 block rounded-md bg-white px-3 py-2 text-sm font-semibold text-background">
-              Book a Review
+              Request a Review
             </Link>
             <Link href="/free-mini-review" className="mt-2 block rounded-md border border-white/15 px-3 py-2 text-sm font-semibold text-white">
               Get a Free Mini Review

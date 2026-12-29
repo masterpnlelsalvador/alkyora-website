@@ -1,62 +1,60 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { checklistLimits } from "@/lib/form-fields";
+import { deliverToWebhook, isValidEmail, readSubmission, rejectRequest } from "@/lib/form-server";
 
 const downloadUrl = "/downloads/ai-automation-security-checklist.pdf";
 const checklistSource = "Alkyora Checklist";
 
 export async function POST(request: Request) {
-  const body = (await request.json()) as {
-    name?: string;
-    email?: string;
-    projectType?: string;
-  };
+  const { values, rejection } = await readSubmission(request, "checklist", checklistLimits);
 
-  if (!body.name || !body.email || !body.email.includes("@")) {
-    return NextResponse.json({ error: "Name and a valid email are required." }, { status: 400 });
+  if (rejection) {
+    return rejection;
+  }
+
+  const { name, email } = values;
+
+  if (!name || !isValidEmail(email)) {
+    return rejectRequest("Name and a valid email are required.");
   }
 
   const submittedAt = new Date().toISOString();
   const leadPayload = {
-    name: body.name,
-    email: body.email,
-    whatAreYouBuilding: body.projectType ?? "Not provided",
+    name,
+    email,
+    whatAreYouBuilding: values.projectType || "Not provided",
     source: checklistSource,
     submittedAt,
   };
 
-  // n8n webhook integration:
-  // Configure N8N_CHECKLIST_WEBHOOK_URL in the server environment.
-  // This call happens server-side so the private webhook URL is never exposed
-  // to the browser. If n8n is down or returns an error, we log it but still
-  // return the checklist download URL so the visitor experience does not break.
-  const webhookUrl = process.env.N8N_CHECKLIST_WEBHOOK_URL;
+  // The visitor gets the PDF right away; n8n is notified after the response is sent.
+  after(async () => {
+    const failure = await deliverToWebhook(process.env.N8N_CHECKLIST_WEBHOOK_URL, leadPayload);
 
-  if (webhookUrl) {
-    try {
-      const webhookResponse = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(leadPayload),
-      });
-
-      if (!webhookResponse.ok) {
-        throw new Error(`n8n webhook returned ${webhookResponse.status}`);
-      }
-    } catch (error) {
-      console.error("Checklist n8n webhook failed", {
-        error,
-        lead: {
-          email: leadPayload.email,
-          source: leadPayload.source,
-          submittedAt: leadPayload.submittedAt,
-        },
-      });
+    if (!failure) {
+      return;
     }
-  } else {
-    console.warn("N8N_CHECKLIST_WEBHOOK_URL is not configured. Checklist lead was not sent to n8n.", {
-      email: leadPayload.email,
-      submittedAt: leadPayload.submittedAt,
+
+    console.error("[lead-not-delivered] Checklist", { reason: failure, email, submittedAt });
+
+    // Second route so the owner still finds out: the contact workflow, with the same fields it expects.
+    const alertFailure = await deliverToWebhook(process.env.N8N_CONTACT_WEBHOOK_URL, {
+      name,
+      email,
+      companyOrProjectName: "Not provided",
+      whatAreYouBuilding: leadPayload.whatAreYouBuilding,
+      whatDoYouNeedHelpWith: "Not provided",
+      timeline: "Not provided",
+      budgetRange: "Not provided",
+      message: `ALERT: this person downloaded the checklist, but the checklist notification failed (${failure}).`,
+      source: `${checklistSource} (notification failed)`,
+      submittedAt,
     });
-  }
+
+    if (alertFailure) {
+      console.error("[lead-not-delivered] Checklist alert also failed", { reason: alertFailure, email, submittedAt });
+    }
+  });
 
   return NextResponse.json({ downloadUrl });
 }

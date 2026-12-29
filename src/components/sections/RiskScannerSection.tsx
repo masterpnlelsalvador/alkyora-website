@@ -91,7 +91,7 @@ export function RiskScannerSection() {
                 <h3 className="mt-3 text-2xl font-semibold text-white">{result.level}</h3>
                 <p className="mt-3 leading-7 text-slate-300">{result.copy}</p>
                 <Button href="/contact" className="mt-5">
-                  Book a System Review
+                  Request a System Review
                 </Button>
               </div>
             ) : null}
