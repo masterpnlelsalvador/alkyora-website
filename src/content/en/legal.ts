@@ -1,6 +1,6 @@
 // Privacy Policy and Terms of Use.
-// DRAFT: a lawyer has to review both. Anything in square brackets is still pending
-// and the page must not be published with it.
+// A lawyer should still review both. Liability and governing law were left out
+// on purpose (Diego, 2026-12-29) until the lawyer writes them.
 import { privacyEmail } from "@/lib/constants";
 
 export type LegalDocument = {
@@ -37,7 +37,7 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "Who receives it",
       paragraphs: [
-        "Our hosting provider (Vercel) runs the website. Requests go to our own automation server, located in [UNITED STATES], and to our email provider (Google Workspace). They process the data so that we can run the service. Diego Rivas reads your request from El Salvador.",
+        "Our hosting provider (Vercel) runs the website. Requests go to our own automation server, located in the United States, and to our email provider (Google Workspace). They process the data so that we can run the service. Diego Rivas reads your request from El Salvador.",
         "We don't sell your personal information, and we don't share it for other companies' advertising.",
       ],
     },
@@ -56,7 +56,7 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "Your choices",
       paragraphs: [
-        `You can ask us what we hold about you, and ask us to correct it, delete it or stop using it. Write to ${privacyEmail}. We may ask you to confirm your identity from the same email address. We reply within [30 DAYS]. Depending on where you live, the law may give you additional rights.`,
+        `You can ask us what we hold about you, and ask us to correct it, delete it or stop using it. Write to ${privacyEmail}. We may ask you to confirm your identity from the same email address. We reply within 30 days of your request. Depending on where you live, the law may give you additional rights.`,
       ],
     },
     {
@@ -112,14 +112,6 @@ export const termsOfUse: LegalDocument = {
       paragraphs: [
         "The text, design and review framework on this site belong to Alkyora. Please don't reproduce them without permission. Who owns the work we deliver to a client is set out in that client's agreement.",
       ],
-    },
-    {
-      title: "Liability",
-      paragraphs: ["[FOR THE LAWYER TO WRITE]"],
-    },
-    {
-      title: "Governing law",
-      paragraphs: ["[FOR THE LAWYER TO DECIDE]"],
     },
     {
       title: "Contact",
