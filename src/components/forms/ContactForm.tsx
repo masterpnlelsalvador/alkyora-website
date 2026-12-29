@@ -64,7 +64,7 @@ export function ContactForm() {
   }
 
   return (
-    <form id="book-form" className="glass-border scroll-mt-20 rounded-lg p-5 sm:p-6" aria-label="Free diagnosis form" method="post" onSubmit={handleSubmit}>
+    <form id="book-form" className="scroll-mt-20 rounded-lg border border-white/15 bg-white/[0.04] p-5 sm:p-6" aria-label="Free diagnosis form" method="post" onSubmit={handleSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Name" name="name" autoComplete="name" inputRef={nameRef} />
         <FormField label="Email" name="email" type="email" autoComplete="email" />
@@ -79,13 +79,13 @@ export function ContactForm() {
           name="message"
           maxLength={contactLimits.message}
           rows={4}
-          className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent"
+          className="mt-2 w-full rounded-lg border border-white/12 bg-ink px-4 py-3 text-white outline-none focus:border-violet-300"
         />
       </label>
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-cyan-50 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-pearl disabled:cursor-not-allowed disabled:opacity-70"
       >
         {status === "submitting" ? "Sending..." : "Book my free diagnosis"}
       </button>
@@ -130,7 +130,7 @@ function FormField({
         type={type}
         maxLength={contactLimits[name]}
         autoComplete={autoComplete}
-        className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent"
+        className="mt-2 w-full rounded-lg border border-white/12 bg-ink px-4 py-3 text-white outline-none focus:border-violet-300"
       />
     </label>
   );
@@ -152,7 +152,7 @@ function SelectField({
   return (
     <label className="block min-w-0">
       <span className="text-sm font-medium text-slate-200">{label}</span>
-      <select ref={selectRef} required={required} name={name} className="mt-2 w-full rounded-lg border border-white/12 bg-background px-4 py-3 text-white outline-none focus:border-accent">
+      <select ref={selectRef} required={required} name={name} className="mt-2 w-full rounded-lg border border-white/12 bg-ink px-4 py-3 text-white outline-none focus:border-violet-300">
         {options.map((option) => (
           <option key={option}>{option}</option>
         ))}

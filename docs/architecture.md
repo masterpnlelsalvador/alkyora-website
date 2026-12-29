@@ -17,38 +17,29 @@ The project uses the scaffolded `src/` layout:
 - `src/components/sections/` contains homepage and reusable marketing sections.
 - `src/components/templates/` contains reusable page templates.
 - `src/components/ui/` contains small design primitives.
-- `src/components/motion/` contains client-only animation wrappers.
-- `src/content/en/` contains English content and typed service data.
+- `src/components/home/` contains the home sections. Inner pages (Services, Contact, About, Resources) reuse them.
+- `src/content/en/` contains English content. All the home and services copy is in `home.ts`.
 - `src/content/es/` is reserved for future Spanish content.
 - `src/lib/` contains SEO, schema, constants, and utility helpers.
 - `public/og/` contains Open Graph artwork placeholders.
-- `docs/` contains architecture and brand notes.
+- `docs/` contains architecture and brand notes, plus the briefs approved with Diego (`home-brief.md`, `paginas-brief.md`).
 
 ## Main Components
 
-- `HeroSection` presents the primary positioning and conversion actions.
-- `ProblemSection`, `SolutionSection`, `DifferentiatorSection`, and `FrameworkSection` explain the strategy.
-- `ServicesSection` renders service and offer content from `src/content/en/services.ts`.
-- `RiskScannerSection` is a front-end-only quiz that provides careful low, medium, or high practical-risk language.
-- `LeadMagnetSection` contains the checklist form and comments for later integration.
-- `ServiceDetailPage` renders the three service detail routes from shared content.
+- `src/app/page.tsx` assembles the home page. One action everywhere: "Book a free diagnosis", which goes to the form in `Book`.
+- `MotionRoot` reveals sections on scroll; `ToolsStrip` has the pause button for every looping animation.
+- `Guide` ("Which one do I need?") recommends a service and pre-fills the form through `src/lib/prefill.ts`.
+- `Pricing` renders every service and price; `/services` reuses it.
+- `LeadMagnetSection` contains the checklist form.
+- Old URLs (old service pages, free mini review, risk scanner, empty pages) are permanent redirects in `next.config.ts`.
 
 ## Content Structure
 
-English content lives in `src/content/en/`. The core files are:
+English content lives in `src/content/en/`:
 
-- `site.ts` for homepage copy, framework, process, and comparison content.
-- `services.ts` for service cards and primary offers.
-- `faqs.ts` for FAQ entries.
-- `resources.ts` for resource cards.
+- `home.ts` for the home page, services, prices, questions and the inner page texts.
+- `about.ts`, `legal.ts`, `resources.ts`.
 - `navigation.ts` for header and footer links.
-
-## Adding New Services
-
-1. Add a new service object to `offers` in `src/content/en/services.ts`.
-2. Create a route in `src/app/services/new-service-slug/page.tsx`.
-3. Render it with `ServiceDetailPage` and `getService("new-service-slug")`.
-4. Add the service to footer navigation if it should be prominent.
 
 ## Adding Spanish Later
 
@@ -64,12 +55,9 @@ The checklist lead magnet already has a functional first step:
 - `src/components/sections/LeadMagnetSection.tsx` submits the form.
 - `src/app/api/checklist-lead/route.ts` validates the lead, sends a best-effort server-side POST to n8n, and returns the checklist download URL.
 - `src/app/api/contact/route.ts` validates contact requests and sends them to n8n.
-- `src/app/free-mini-review/page.tsx` presents the free mini AI system review offer and form.
-- `src/app/api/free-mini-review/route.ts` validates free mini review requests and posts them to n8n when configured.
 - `public/downloads/ai-automation-security-checklist.pdf` is the downloadable PDF.
 - `N8N_CHECKLIST_WEBHOOK_URL` configures the n8n webhook endpoint.
 - `N8N_CONTACT_WEBHOOK_URL` configures the contact form n8n webhook endpoint.
-- `N8N_FREE_REVIEW_WEBHOOK_URL` configures the free mini review n8n webhook endpoint.
 
 Recommended next steps:
 
@@ -94,7 +82,6 @@ Environment variables:
 - `NEXT_PUBLIC_SITE_URL=https://alkyora.com`
 - `N8N_CHECKLIST_WEBHOOK_URL=<your n8n production webhook URL>`
 - `N8N_CONTACT_WEBHOOK_URL=<your n8n production contact webhook URL>`
-- `N8N_FREE_REVIEW_WEBHOOK_URL=<your n8n production free review webhook URL>`
 
 Pre-deployment checklist:
 
@@ -103,11 +90,9 @@ Pre-deployment checklist:
 3. Confirm `NEXT_PUBLIC_SITE_URL` is set to `https://alkyora.com` in Vercel.
 4. Confirm `N8N_CHECKLIST_WEBHOOK_URL` uses the production n8n webhook URL.
 5. Confirm `N8N_CONTACT_WEBHOOK_URL` uses the production n8n contact webhook URL.
-6. Confirm `N8N_FREE_REVIEW_WEBHOOK_URL` uses the production n8n free review webhook URL.
-7. Confirm `/downloads/ai-automation-security-checklist.pdf` loads from the deployed domain.
-8. Submit the checklist form once in production and confirm the lead arrives in n8n.
-9. Submit the contact form once in production and confirm the lead arrives in n8n.
-10. Submit the free mini review form once in production and confirm the lead arrives in n8n.
+6. Confirm `/downloads/ai-automation-security-checklist.pdf` loads from the deployed domain.
+7. Submit the checklist form once in production and confirm the lead arrives in n8n.
+8. Submit the contact form once in production and confirm the lead arrives in n8n.
 11. Have a lawyer review `src/content/en/legal.ts`, and make sure no text in square brackets is left in `src/`.
 
 Important notes:
@@ -127,30 +112,4 @@ All three routes share `src/lib/form-server.ts`:
 - A maximum length per field, listed in `src/lib/form-fields.ts`.
 - At most 5 requests per minute per visitor and form. This count lives in memory, so each server instance counts on its own. For a hard limit, add a rate limit rule in the Vercel firewall.
 
-## Free Mini Review Route
-
-The free mini review lead-generation offer lives at `/free-mini-review` and submits browser requests to `/api/free-mini-review`.
-
-Required API fields:
-
-- `name`
-- `email`
-- `linkToReview`
-- `whatDoYouWantReviewed`
-
-The API validates the email format and sends this server-side payload to the `N8N_FREE_REVIEW_WEBHOOK_URL` webhook:
-
-- `name`
-- `email`
-- `companyOrProjectName`
-- `whatDidYouBuild`
-- `linkToReview`
-- `whatDoYouWantReviewed`
-- `isItLive`
-- `message`
-- `source: "Alkyora Free Mini Review"`
-- `submittedAt`
-
-To connect the webhook in Vercel, add `N8N_FREE_REVIEW_WEBHOOK_URL` in Project Settings > Environment Variables, paste the production n8n POST webhook URL, save it for the target environments, and redeploy.
-
-To test, run `npm run dev`, submit `/free-mini-review` with valid required fields, and verify the success state. With the Vercel variable configured, submit once in production and confirm the n8n execution received the payload. To verify failure handling, temporarily point the variable at a non-2xx endpoint in a preview environment and confirm the form shows the friendly error.
+The Free Mini Review was removed on 2026-12-29: the free diagnosis (the contact form) replaces it, and `/free-mini-review` redirects to `/contact`. `N8N_FREE_REVIEW_WEBHOOK_URL` is no longer used.

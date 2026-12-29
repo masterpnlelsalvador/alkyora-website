@@ -1,17 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050816;
-  --foreground: #f8fafc;
-  --surface: #0b1020;
-  --surface-soft: #11172b;
-  --muted: #94a3b8;
-  --primary: #7c3aed;
-  --accent: #22d3ee;
-  --success: #10b981;
-  --border: rgba(148, 163, 184, 0.18);
-
-  /* Home page: same brand as es.alkyora.com. Navy ink, white and pearl, violet as the only accent. */
+  /* Same brand as es.alkyora.com. Navy ink, white and pearl, violet as the only accent. */
   --ink: #0b1020;
   --ink-text: #29303d;
   --ink-muted: #5b6271;
@@ -21,14 +11,6 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-soft: var(--surface-soft);
-  --color-muted: var(--muted);
-  --color-primary: var(--primary);
-  --color-accent: var(--accent);
-  --color-success: var(--success);
   --color-ink: var(--ink);
   --color-ink-text: var(--ink-text);
   --color-ink-muted: var(--ink-muted);
@@ -37,74 +19,49 @@
   --color-violet: var(--violet);
   --font-display: var(--font-akshar), "Arial Narrow", sans-serif;
   --font-text: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-::selection {
-  background: rgba(34, 211, 238, 0.28);
-  color: #ffffff;
-}
-
-.aurora-bg {
-  background:
-    radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.32), transparent 28rem),
-    radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.18), transparent 26rem),
-    radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 24rem),
-    #050816;
-}
-
-.technical-grid {
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
-}
-
-.glass-border {
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(11, 16, 32, 0.88), rgba(11, 16, 32, 0.58));
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
-}
-
-/* Home page (light). In the base layer, so Tailwind classes can still override it. */
+/* The whole site is light, same brand as es.alkyora.com.
+   In the base layer, so Tailwind classes can still override it. */
 @layer base {
-  /* Home page (light). Scoped so the other pages keep their current look until they are redone. */
-  .home {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
     background: #ffffff;
     color: var(--ink-text);
     font-family: var(--font-text);
   }
 
-  .home h1,
-  .home h2,
-  .home h3 {
+  ::selection {
+    background: rgba(109, 40, 217, 0.2);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
     color: var(--ink);
     letter-spacing: -0.01em;
   }
 
-  .home :focus-visible {
+  :focus-visible {
     outline: 2px solid var(--violet);
     outline-offset: 3px;
   }
 
-  .home .bg-ink :focus-visible {
+  .bg-ink :focus-visible,
+  header :focus-visible,
+  footer :focus-visible {
     outline-color: #ffffff;
   }
 
-  .home section[id] {
+  section[id],
+  article[id] {
     scroll-margin-top: 4.5rem;
   }
 }

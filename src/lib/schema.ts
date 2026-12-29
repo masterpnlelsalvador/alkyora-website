@@ -6,15 +6,14 @@ export function organizationSchema() {
     "@type": "ProfessionalService",
     name: "Alkyora",
     url: SITE_URL,
-    slogan: "AI Systems Studio with Security Built In",
+    slogan: "Your website brings customers in. Your system won't let them slip away.",
     description:
-      "Alkyora helps businesses build, audit, and harden AI-powered websites, automations, and workflows with security built into the foundation.",
+      "Websites and n8n automations for small businesses, checked on 8 points before launch. Built by Diego Rivas in El Salvador.",
     areaServed: "Global",
     serviceType: [
-      "AI system reviews",
-      "AI-powered websites",
-      "Automation guardrails",
-      "Workflow security reviews",
+      "Websites and landing pages",
+      "n8n and AI automations",
+      "Automation monitoring",
     ],
   };
 }

@@ -1,4 +1,4 @@
-// About page. Anything in square brackets is still pending and must not be published.
+// About page.
 export const about = {
   eyebrow: "About",
   headline: "I'm Diego Rivas. I build websites and automations that don't lose the people who contact you.",
@@ -15,8 +15,6 @@ export const about = {
     { label: "Yours to keep:", text: "your domain and hosting stay in your name." },
     { label: "Tested with you:", text: "we run it together before the final payment." },
   ],
-  training: "[CERTIFICATION NAME, INSTITUTION AND YEAR]",
   disclaimer:
     "Alkyora provides practical system reviews and implementation. This does not replace formal legal, compliance or enterprise penetration testing services.",
-  button: "Request a Review",
 };

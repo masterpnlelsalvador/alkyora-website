@@ -161,8 +161,10 @@ export const plans = {
   intro: "Prices in US dollars. The final quote depends on your project, and you get it in writing before you pay.",
   builds: [
     {
+      id: "smartweb",
       name: "Alkyora SmartWeb",
       kind: "Website or landing page",
+      bestFor: "Coaches, consultants, creators and local businesses whose website or profile doesn't bring in messages.",
       price: "From $650",
       pitch: "A page built for one job: turning visits into messages, quotes and customers.",
       includes: [
@@ -180,8 +182,10 @@ export const plans = {
       ],
     },
     {
+      id: "automations",
       name: "Alkyora Automations",
       kind: "n8n and AI automations",
+      bestFor: "Businesses that answer every message by hand, or have n8n, Make or Zapier flows that fail quietly.",
       price: "From $800",
       pitch:
         "Connects the tools you already use, so follow-up stops depending on someone remembering. AI agents and chatbots when the flow needs them.",
@@ -201,11 +205,13 @@ export const plans = {
     },
   ],
   complete: {
+    id: "complete",
     name: "Complete system",
     price: "From $2,200",
     pitch: "The website captures, the automation answers, and the two talk to each other. No lead sits in a manual inbox.",
   },
   monitoring: {
+    id: "monitoring",
     title: "Monitoring, if you want it",
     intro: "The system is yours. Automations can break on their own when an app or API changes, so I can watch them for you.",
     tiers: [
@@ -215,6 +221,24 @@ export const plans = {
     ],
     note: "Cancel anytime, no penalty. Servers, tools and APIs are billed separately, and you always know the amount first.",
   },
+};
+
+export const servicesPage = {
+  eyebrow: "Services",
+  title: "What I build, and what it costs",
+  intro:
+    "Two pieces that work as one system: a website that brings people in, and an automation that answers them. Every price is public.",
+};
+
+export const contactPage = {
+  emailLabel: "Prefer email?",
+  emailNote: "I reply by email with the next steps.",
+};
+
+export const notFound = {
+  title: "This page doesn't exist",
+  copy: "It may have moved when the site changed. Everything I offer is on the home page.",
+  homeLabel: "Go to the home page",
 };
 
 export const questions = {

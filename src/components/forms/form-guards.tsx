@@ -44,9 +44,9 @@ export function Honeypot() {
 
 export function PrivacyNote() {
   return (
-    <p className="mt-4 text-xs leading-5 text-muted">
+    <p className="mt-4 text-xs leading-5 opacity-80">
       We use these details only to answer your request. See our{" "}
-      <Link href="/privacy" className="text-slate-200 underline underline-offset-2 hover:text-white">
+      <Link href="/privacy" className="font-semibold underline underline-offset-2">
         Privacy Policy
       </Link>
       .

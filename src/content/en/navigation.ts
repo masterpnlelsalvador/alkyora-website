@@ -1,15 +1,16 @@
 export const navigation = [
   { label: "How it works", href: "/#how-it-works" },
   { label: "Examples", href: "/#examples" },
-  { label: "Prices", href: "/#prices" },
+  { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
 ];
 
 export const footerNavigation = {
   services: [
-    { label: "Alkyora SmartWeb", href: "/#prices" },
-    { label: "Alkyora Automations", href: "/#prices" },
-    { label: "Monitoring", href: "/#prices" },
+    { label: "Alkyora SmartWeb", href: "/services#smartweb" },
+    { label: "Alkyora Automations", href: "/services#automations" },
+    { label: "Complete system", href: "/services#complete" },
+    { label: "Monitoring", href: "/services#monitoring" },
   ],
   company: [
     { label: "About", href: "/about" },

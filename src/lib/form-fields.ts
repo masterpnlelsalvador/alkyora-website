@@ -18,17 +18,6 @@ export const contactLimits = {
   message: 3000,
 };
 
-export const freeReviewLimits = {
-  name: 100,
-  email: 254,
-  companyOrProjectName: 150,
-  whatDidYouBuild: 80,
-  linkToReview: 500,
-  whatDoYouWantReviewed: 3000,
-  isItLive: 80,
-  message: 3000,
-};
-
 export const checklistLimits = {
   name: 100,
   email: 254,

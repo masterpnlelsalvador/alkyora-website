@@ -24,11 +24,7 @@ export const privacyPolicy: LegalDocument = {
       items: [
         {
           label: "Contact form:",
-          text: "your name, email, company or project name, what you are building, what you need help with, timeline, budget range and message.",
-        },
-        {
-          label: "Free Mini Review:",
-          text: "your name, email, project name, what you built, the link you want reviewed, what you want us to look at, whether it is live and any message.",
+          text: "your name, email, business name or website (optional), what you need and your message.",
         },
         { label: "Checklist download:", text: "your name, email and project type." },
         { label: "Law firm page:", text: "your name, work email, firm website and any note you add." },
@@ -87,7 +83,7 @@ export const termsOfUse: LegalDocument = {
     {
       title: "What Alkyora offers",
       paragraphs: [
-        "Alkyora builds websites and automations and reviews AI-powered systems. A free review is a short, informational look at your website or workflow. It has no cost and does not oblige you to hire us.",
+        "Alkyora builds websites and automations and reviews AI-powered systems. The free diagnosis is a short, informational look at your website or workflow, sent by email. It has no cost and does not oblige you to hire us.",
       ],
     },
     {
