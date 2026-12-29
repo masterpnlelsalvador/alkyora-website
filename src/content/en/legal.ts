@@ -27,9 +27,8 @@ export const privacyPolicy: LegalDocument = {
           text: "your name, email, business name or website (optional), what you need and your message.",
         },
         { label: "Checklist download:", text: "your name, email and project type." },
-        { label: "Law firm page:", text: "your name, work email, firm website and any note you add." },
       ],
-      paragraphs: ["Please don't send passwords, client files, or information about your clients' cases through these forms."],
+      paragraphs: ["Please don't send passwords, files, or your customers' private information through these forms."],
     },
     {
       title: "Why we use it",
