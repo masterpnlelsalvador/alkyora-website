@@ -95,9 +95,9 @@ Pre-deployment checklist:
 4. Confirm `N8N_CHECKLIST_WEBHOOK_URL` uses the production n8n webhook URL.
 5. Confirm `N8N_CONTACT_WEBHOOK_URL` uses the production n8n contact webhook URL, and that the two `N8N_CONTACT_WEBHOOK_HEADER_*` values match the n8n credential.
 6. Send one real test from the live form and check the Google Sheet, the owner email and the English auto-reply.
-6. Confirm `/downloads/ai-automation-security-checklist.pdf` loads from the deployed domain.
-7. Submit the checklist form once in production and confirm the lead arrives in n8n.
-8. Submit the contact form once in production and confirm the lead arrives in n8n.
+7. Confirm `/downloads/ai-automation-security-checklist.pdf` loads from the deployed domain.
+8. Submit the checklist form once in production and confirm the lead arrives in n8n.
+9. Submit the contact form once in production and confirm the lead arrives in n8n.
 11. Have a lawyer review `src/content/en/legal.ts`, and make sure no text in square brackets is left in `src/`.
 
 Important notes:

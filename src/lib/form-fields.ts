@@ -7,6 +7,9 @@ export const deliveryErrorMessage = `It didn't go through. Please write to me at
 export const honeypotField = "hp_field";
 
 // Maximum characters accepted per field.
+// The n8n contact workflow rejects shorter messages, so the form asks for the same.
+export const contactMessageMinLength = 5;
+
 export const contactLimits = {
   name: 100,
   email: 254,

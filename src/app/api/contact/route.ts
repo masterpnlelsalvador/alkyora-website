@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { contactLimits, deliveryErrorMessage } from "@/lib/form-fields";
+import { contactLimits, contactMessageMinLength, deliveryErrorMessage } from "@/lib/form-fields";
 import { deliverToWebhook, isValidEmail, readSubmission, rejectRequest } from "@/lib/form-server";
 
 const contactSource = "Alkyora Contact Form";
@@ -19,6 +19,10 @@ export async function POST(request: Request) {
 
   if (!isValidEmail(email)) {
     return rejectRequest("Please enter a valid email address.");
+  }
+
+  if (message.length < contactMessageMinLength) {
+    return rejectRequest(`Please tell me a bit more (at least ${contactMessageMinLength} characters).`);
   }
 
   const submittedAt = new Date().toISOString();

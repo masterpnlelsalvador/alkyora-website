@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, Ref } from "react";
 import { Honeypot, postForm, PrivacyNote, useFillTimer } from "@/components/forms/form-guards";
-import { contactLimits, deliveryErrorMessage } from "@/lib/form-fields";
+import { contactLimits, contactMessageMinLength, deliveryErrorMessage } from "@/lib/form-fields";
 import { prefillEvent, type Prefill } from "@/lib/prefill";
 
 // Same offer as es.alkyora.com. The home page guide and scenarios pick one of these.
@@ -77,6 +77,7 @@ export function ContactForm() {
           ref={messageRef}
           required
           name="message"
+          minLength={contactMessageMinLength}
           maxLength={contactLimits.message}
           rows={4}
           className="mt-2 w-full rounded-lg border border-white/12 bg-ink px-4 py-3 text-white outline-none focus:border-violet-300"
