@@ -22,21 +22,24 @@ export async function POST(request: Request) {
   }
 
   const submittedAt = new Date().toISOString();
+  // Field names match the n8n contact workflow. Empty fields stay empty so the
+  // notification email skips them. locale "en" picks the English auto-reply.
   const leadPayload = {
     name,
     email,
-    companyOrProjectName: values.company || "Not provided",
-    whatAreYouBuilding: values.projectType || "Not provided",
-    whatDoYouNeedHelpWith: values.help || "Not provided",
-    timeline: values.timeline || "Not provided",
-    budgetRange: values.budget || "Not provided",
+    companyOrProjectName: values.company ?? "",
+    whatAreYouBuilding: values.projectType ?? "",
+    needHelpWith: values.help ?? "",
+    timeline: values.timeline ?? "",
+    budgetRange: values.budget ?? "",
     message,
+    locale: "en",
     source: contactSource,
     submittedAt,
   };
 
   // The webhook address stays on the server. Never report success unless n8n accepted the data.
-  const failure = await deliverToWebhook(process.env.N8N_CONTACT_WEBHOOK_URL, leadPayload);
+  const failure = await deliverToWebhook("CONTACT", leadPayload);
 
   if (failure) {
     console.error("[lead-not-delivered] Contact form", { reason: failure, email, submittedAt });

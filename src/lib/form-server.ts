@@ -100,17 +100,44 @@ export async function readSubmission<Field extends string>(
   return { values };
 }
 
+export type WebhookName = "CONTACT" | "CHECKLIST";
+
+// Optional key for webhooks protected with n8n "Header Auth". Both values live only in
+// environment variables: N8N_<NAME>_WEBHOOK_HEADER_NAME and N8N_<NAME>_WEBHOOK_HEADER_VALUE.
+function webhookAuth(name: WebhookName): { headers: Record<string, string> } | { problem: string } {
+  const headerName = process.env[`N8N_${name}_WEBHOOK_HEADER_NAME`]?.trim();
+  const headerValue = process.env[`N8N_${name}_WEBHOOK_HEADER_VALUE`]?.trim();
+
+  if (!headerName && !headerValue) {
+    return { headers: {} };
+  }
+
+  if (!headerName || !headerValue) {
+    return { problem: "webhook header variables are incomplete" };
+  }
+
+  return { headers: { [headerName]: headerValue } };
+}
+
 // Returns null when n8n accepted the data. Otherwise returns a short reason that
-// is safe to log: it never contains the webhook address.
-export async function deliverToWebhook(url: string | undefined, payload: object): Promise<string | null> {
+// is safe to log: it never contains the webhook address or its key.
+export async function deliverToWebhook(name: WebhookName, payload: object): Promise<string | null> {
+  const url = process.env[`N8N_${name}_WEBHOOK_URL`];
+
   if (!url) {
     return "webhook variable is not set";
+  }
+
+  const auth = webhookAuth(name);
+
+  if ("problem" in auth) {
+    return auth.problem;
   }
 
   try {
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...auth.headers },
       body: JSON.stringify(payload),
       // A redirect (moved address, login screen) would look like success without delivering anything.
       redirect: "error",

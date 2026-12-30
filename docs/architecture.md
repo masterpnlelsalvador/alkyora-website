@@ -58,6 +58,8 @@ The checklist lead magnet already has a functional first step:
 - `public/downloads/ai-automation-security-checklist.pdf` is the downloadable PDF.
 - `N8N_CHECKLIST_WEBHOOK_URL` configures the n8n webhook endpoint.
 - `N8N_CONTACT_WEBHOOK_URL` configures the contact form n8n webhook endpoint.
+- `N8N_CONTACT_WEBHOOK_HEADER_NAME` and `N8N_CONTACT_WEBHOOK_HEADER_VALUE` are the key for a webhook protected with n8n "Header Auth" (same name and value as the n8n credential). Leave both empty if the webhook has no key; setting only one makes every submission fail on purpose. The checklist has the same pair (`N8N_CHECKLIST_WEBHOOK_HEADER_*`).
+- The contact payload uses the field names of the n8n workflow `alkyora-contact-form`: `name`, `email`, `companyOrProjectName`, `whatAreYouBuilding`, `needHelpWith`, `timeline`, `budgetRange`, `message`, `locale` (always `"en"`, so the workflow sends the English auto-reply), `source`, `submittedAt`. Fields the visitor left blank are sent empty.
 
 Recommended next steps:
 
@@ -82,6 +84,8 @@ Environment variables:
 - `NEXT_PUBLIC_SITE_URL=https://alkyora.com`
 - `N8N_CHECKLIST_WEBHOOK_URL=<your n8n production webhook URL>`
 - `N8N_CONTACT_WEBHOOK_URL=<your n8n production contact webhook URL>`
+- `N8N_CONTACT_WEBHOOK_HEADER_NAME=<header name from the n8n Header Auth credential>`
+- `N8N_CONTACT_WEBHOOK_HEADER_VALUE=<its value; only in Vercel, never in the code>`
 
 Pre-deployment checklist:
 
@@ -89,7 +93,8 @@ Pre-deployment checklist:
 2. Run `npm run build`.
 3. Confirm `NEXT_PUBLIC_SITE_URL` is set to `https://alkyora.com` in Vercel.
 4. Confirm `N8N_CHECKLIST_WEBHOOK_URL` uses the production n8n webhook URL.
-5. Confirm `N8N_CONTACT_WEBHOOK_URL` uses the production n8n contact webhook URL.
+5. Confirm `N8N_CONTACT_WEBHOOK_URL` uses the production n8n contact webhook URL, and that the two `N8N_CONTACT_WEBHOOK_HEADER_*` values match the n8n credential.
+6. Send one real test from the live form and check the Google Sheet, the owner email and the English auto-reply.
 6. Confirm `/downloads/ai-automation-security-checklist.pdf` loads from the deployed domain.
 7. Submit the checklist form once in production and confirm the lead arrives in n8n.
 8. Submit the contact form once in production and confirm the lead arrives in n8n.

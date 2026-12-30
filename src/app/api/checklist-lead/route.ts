@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
   // The visitor gets the PDF right away; n8n is notified after the response is sent.
   after(async () => {
-    const failure = await deliverToWebhook(process.env.N8N_CHECKLIST_WEBHOOK_URL, leadPayload);
+    const failure = await deliverToWebhook("CHECKLIST", leadPayload);
 
     if (!failure) {
       return;
@@ -41,14 +41,15 @@ export async function POST(request: Request) {
     console.error("[lead-not-delivered] Checklist", { reason: failure, email, submittedAt });
 
     // Second route so the owner still finds out: the contact workflow, with the same fields it expects.
-    const alertFailure = await deliverToWebhook(process.env.N8N_CONTACT_WEBHOOK_URL, {
+    const alertFailure = await deliverToWebhook("CONTACT", {
       name,
       email,
-      companyOrProjectName: "Not provided",
-      whatAreYouBuilding: leadPayload.whatAreYouBuilding,
-      whatDoYouNeedHelpWith: "Not provided",
-      timeline: "Not provided",
-      budgetRange: "Not provided",
+      companyOrProjectName: "",
+      whatAreYouBuilding: values.projectType ?? "",
+      needHelpWith: "",
+      timeline: "",
+      budgetRange: "",
+      locale: "en",
       // Neutral wording: the contact workflow might send this text back to the visitor.
       message: "Checklist download. The checklist notification did not go through, so it was sent through the contact form.",
       source: `${checklistSource} (notification failed)`,
